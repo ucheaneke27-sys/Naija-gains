@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naija Gains</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white">
+
+<!-- Navbar -->
+<header class="p-4 flex justify-between items-center bg-gray-800">
+  <h1 class="text-2xl font-bold text-green-400">Naija Gains</h1>
+  <nav>
+    <a href="#recipes" class="mx-2">Recipes</a>
+    <a href="#calculator" class="mx-2">Macro Calculator</a>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="text-center py-16">
+  <h2 class="text-4xl font-bold mb-4">Fuel Your Gains</h2>
+  <p class="mb-6">High-protein Nigerian meals for serious fitness results</p>
+  <input id="proteinFilter" type="number" placeholder="Filter by Protein (g)" class="p-2 text-black">
+</section>
+
+<!-- Featured Recipe -->
+<section class="p-6">
+  <h3 class="text-2xl mb-4 text-orange-400">Featured Recipe</h3>
+  <div class="bg-gray-800 p-4 rounded">
+    <h4 class="text-xl">Protein Moin-Moin</h4>
+    <p>Calories: 300 | Protein: 25g | Carbs: 20g | Fats: 10g</p>
+  </div>
+</section>
+
+<!-- Recipe Grid -->
+<section id="recipes" class="p-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+  <div class="recipe bg-gray-800 p-4 rounded" data-protein="30">
+    <h4>Grilled Croaker</h4>
+    <p>Protein: 30g</p>
+    <span class="text-green-400">Lean Out</span>
+  </div>
+  <div class="recipe bg-gray-800 p-4 rounded" data-protein="20">
+    <h4>Jollof Brown Rice</h4>
+    <p>Protein: 20g</p>
+    <span class="text-orange-400">Bulk</span>
+  </div>
+  <div class="recipe bg-gray-800 p-4 rounded" data-protein="25">
+    <h4>Protein Moin-Moin</h4>
+    <p>Protein: 25g</p>
+    <span class="text-blue-400">Recovery</span>
+  </div>
+</section>
+
+<!-- Recipe Detail -->
+<section class="p-6">
+  <h3 class="text-2xl text-green-400">Sample Recipe: Protein Moin-Moin</h3>
+  <h4 class="mt-4">Ingredients</h4>
+  <ul class="list-disc ml-6">
+    <li>Beans</li>
+    <li>Eggs</li>
+    <li>Fish</li>
+  </ul>
+  <h4 class="mt-4">Instructions</h4>
+  <ol class="list-decimal ml-6">
+    <li>Blend beans</li>
+    <li>Add protein sources</li>
+    <li>Steam</li>
+  </ol>
+  <p class="mt-4 text-orange-400">Pro Tip: Add collagen powder for extra protein boost.</p>
+</section>
+
+<!-- Macro Calculator -->
+<section id="calculator" class="p-6">
+  <h3 class="text-2xl mb-4">Macro Calculator</h3>
+  <input id="weight" type="number" placeholder="Weight (kg)" class="p-2 text-black mr-2">
+  <select id="goal" class="p-2 text-black">
+    <option value="bulk">Bulk</option>
+    <option value="lean">Lean</option>
+  </select>
+  <button onclick="calculateMacros()" class="bg-green-400 text-black px-4 py-2 ml-2">Calculate</button>
+  <p id="result" class="mt-4"></p>
+</section>
+
+<script>
+// Filter recipes
+const filterInput = document.getElementById('proteinFilter');
+filterInput.addEventListener('input', () => {
+  const value = filterInput.value;
+  document.querySelectorAll('.recipe').forEach(card => {
+    const protein = card.getAttribute('data-protein');
+    card.style.display = (!value || protein >= value) ? 'block' : 'none';
+  });
+});
+
+// Macro calculator
+function calculateMacros() {
+  const weight = document.getElementById('weight').value;
+  const goal = document.getElementById('goal').value;
+  let protein = weight * (goal === 'bulk' ? 2.2 : 1.8);
+  document.getElementById('result').innerText = `Recommended Protein Intake: ${protein.toFixed(1)}g per day`;
+}
+</script>
+
+</body>
+</html>
